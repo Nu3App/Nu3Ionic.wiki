@@ -1,6 +1,6 @@
 Neste tutorial será explicado como submeter uma nova versão do aplicativo nu3 no **Google Play**.
 
-## NOVO! Caso você já possua o arquivo de keystore pule para a etapa do **Crosswalk Publishing**
+
 
 Os procedimentos seguidos para atualizar uma versão no Google Play é diferente de quando postamos o aplicativo pela primeira vez. Nas próximas vezes, o Google Play precisa reconhecer que seu aplicativo é a mesmo do publicado anteriormente através de sua **versionCode** e sua chave privada e **substituí-lo pela nova versão**. Para ocorrer esta identificação, todo aplicativo possui uma chave única **(keystore)** que funciona como uma assinatura digital. Esta chave é **secreta** e somente os integrantes do Projeto nu3 a tem (senão qualquer pessoa poderia submeter uma atualização). Para ter acesso a keystore, fale com um dos integrantes.
 
@@ -9,6 +9,8 @@ Os procedimentos seguidos para atualizar uma versão no Google Play é diferente
 Para que o Google Play reconheça que a nova publicação do aplicativo se trata de uma atualização, é preciso alterar o **versionCode** no arquivo **config.xml** (na maior hierarquia de pasta) dentro da pasta do projeto.
 O versionCode é um número inteiro que identifica o número da versão e deve ser sempre incrementado a cada atualização, ou seja, o Google Play não vai aceitar uma aplicação com o versionCode igual ou inferior da aplicação já publicada. A tag **version** dentro do arquivo **config.xml** serve apenas para nomear a versão que aparecerá para o usuário no Google Play. 
 
+## NOVO! 
+Caso você já possua o arquivo de keystore pule para a etapa do **Crosswalk Publishing**
 
 ###Atualizando a chave da nova versão
 
