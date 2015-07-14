@@ -1,5 +1,7 @@
 Neste tutorial será explicado como submeter uma nova versão do aplicativo nu3 no **Google Play**.
 
+## NOVO! Caso você já possua o arquivo de keystore pule para a etapa do **Crosswalk Publishing**
+
 Os procedimentos seguidos para atualizar uma versão no Google Play é diferente de quando postamos o aplicativo pela primeira vez. Nas próximas vezes, o Google Play precisa reconhecer que seu aplicativo é a mesmo do publicado anteriormente através de sua **versionCode** e sua chave privada e **substituí-lo pela nova versão**. Para ocorrer esta identificação, todo aplicativo possui uma chave única **(keystore)** que funciona como uma assinatura digital. Esta chave é **secreta** e somente os integrantes do Projeto nu3 a tem (senão qualquer pessoa poderia submeter uma atualização). Para ter acesso a keystore, fale com um dos integrantes.
 
 ###Atualizando o código da versão
@@ -68,6 +70,22 @@ Então, basta executar um **zipalign** para gerar o .apk final:
         zipalign -v 4 AppName-release-unsigned.apk AppName.apk
 
 Aparecerá uma mensagem de **"Verification successful"**, e agora, basta submeter ao Google Play através do dashboard de desenvolvedor.
+
+## Crosswalk Publishing
+
+Com Crosswalk o processo de publicação é mais simplificado e requer menos passos. Para publicar você irá necessitar do arquivo que contem a keystore da aplicação e as senhas referentes ao Key.Alias e Key.Store. 
+
+_Primeiramente entre na pasta do Android em "platforms/android".
+_Crie o arquivo "release-signing.properties"
+_Dentro do arquivo insira as seguintes linhas e informações sem as "":
+`key.store="/caminho_para/nu3key.keystore"`
+`key.store.password="senha do key.store"`
+`key.alias="nu3"`
+`key.alias.password="senha do key.alias"`
+_Mude o número da versão no arquivo **config.xml** na pasta raiz.
+_No prompt de comando, dentro da pasta raiz do projeto Nu3, faça o build da aplicação usando o comando: **ionic build --release**
+_Pronto, ele ira gerar dois APKs já preparados para produção sem necessitar dos passos adicionais descritos anteriormente. Os apks são gerados em **\platforms\android\build\outputs\apk** com o nome **android-armv7-release.apk** e **android-x86-release.apk**. Agora é só fazer o upload tanto da versão armv7 e x86 no site do Desenvolvedor (o Google Play irá listar os dois apks em produção e irá submeter a versão correta para os usuários dependendo de suas plataformas).
+_OBS. Lembre-se de deletar a pasta da plataforma no repositório git, listando-a no arquivo GitIgnore. (Não queremos que esses arquivos fiquem disponíveis no repositório).
 
 ###Google Play
 
