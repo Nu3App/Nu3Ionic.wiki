@@ -81,10 +81,10 @@ Com Crosswalk o processo de publicação é mais simplificado e requer menos pas
 * Crie o arquivo "release-signing.properties"
 * Dentro do arquivo insira as seguintes linhas e informações sem as "":
 
-    key.store="/caminho_para/nu3key.keystore"
-    key.store.password="senha do key.store"
-    key.alias="nu3"
-    key.alias.password="senha do key.alias"
+        key.store="/caminho_para/nu3key.keystore"
+        key.store.password="senha do key.store"
+        key.alias="nu3"
+        key.alias.password="senha do key.alias"
 
 * Mude o número da versão no arquivo **config.xml** na pasta raiz.
 * No prompt de comando, dentro da pasta raiz do projeto Nu3, faça o build da aplicação usando o comando: **ionic build --release**
